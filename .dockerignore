@@ -1,0 +1,9 @@
+node_modules
+services/x402-gateway/node_modules
+artifacts
+cache
+typechain
+.git
+.DS_Store
+npm-debug.log
+output

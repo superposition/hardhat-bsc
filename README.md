@@ -48,6 +48,29 @@ Notes:
 Create/modify network config in `hardhat.config.ts` and add API key and private key, then run:
 
 `npx hardhat run --network rinkeby scripts/deploy.ts`
+
+### x402 Gateway
+
+This repo includes an x402-paid HTTP gateway for Zap oracle request submissions:
+
+`npm run x402:install`
+
+`npm run x402:gateway`
+
+See `services/x402-gateway/README.md` for environment variables and request examples.
+
+### Local x402 + Hardhat Harness
+
+Run the full local stack:
+
+`npm run local:harness`
+
+Then in another terminal:
+
+`npm run local:harness:paid-request`
+
+Compose starts a local Hardhat chain, deploys the Zap contracts plus a mock EIP-3009 payment token, runs a local x402 facilitator, and serves the Zap x402 gateway.
+
 ### -or- Just use Docker NOTE PLEASE BUILD CONTAINERS BEFORE MAKING PULL REQUESTS
 Right click on the dockerfile and click "build image", tag the image (ex) - "zaphardhatdevelop:latest"
 Run  `docker run -td zaphardhatdevelop`, the command `npx hardhat node` will run automatically

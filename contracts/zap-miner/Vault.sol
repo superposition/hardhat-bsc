@@ -35,7 +35,8 @@ contract Vault {
     constructor (address token, address master) {
         zapToken = token;
         zapMaster = master;
-        token.call(abi.encodeWithSignature("approve(address,uint256)", master, MAX_UINT));
+        (bool success, ) = token.call(abi.encodeWithSignature("approve(address,uint256)", master, MAX_UINT));
+        require(success, "Vault: approve failed");
     }
 
     function increaseApproval() public returns (bool) {

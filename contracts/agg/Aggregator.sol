@@ -67,8 +67,8 @@ contract Aggregator is ZapApi {
     }
 
     function destroy() external onlyAdmin {
-        address payable owner = address(uint160(admin));
-        selfdestruct(owner);
+        address payable adminPayable = address(uint160(admin));
+        selfdestruct(adminPayable);
     }
 
     function setOracle(address _oracle) external onlyAdmin {

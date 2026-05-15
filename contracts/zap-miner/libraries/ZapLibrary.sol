@@ -273,11 +273,14 @@ library ZapLibrary {
         uint256 _requestId,
         uint256 _value
     ) public {
-        //requre miner is staked
-        require(
-            self.stakerDetails[msg.sender].currentStatus == 1,
-            'Miner is not staked'
-        );
+        // Hybrid mode preserves the original stake gate. Pure PoW mode allows
+        // any address that solves the challenge to submit.
+        if (self.uintVars[keccak256('miningMode')] != 1) {
+            require(
+                self.stakerDetails[msg.sender].currentStatus == 1,
+                'Miner is not staked'
+            );
+        }
 
         //Check the miner is submitting the pow for the current request Id
         require(

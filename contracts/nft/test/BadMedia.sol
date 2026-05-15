@@ -26,8 +26,8 @@ contract BadMedia is
         string calldata name,
         string calldata symbol,
         address marketContractAddr,
-        bool permissive,
-        string calldata _collectionMetadata
+        bool,
+        string calldata
     ) external initializer {
         __ERC721_init(name, symbol);
         initialize_ownable();

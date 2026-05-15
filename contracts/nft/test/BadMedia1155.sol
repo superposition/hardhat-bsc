@@ -26,7 +26,7 @@ contract BadMedia1155 is
         string calldata _uri,
         address marketContractAddr,
         bool permissive,
-        string calldata collectionURI
+        string calldata
     ) external initializer {
         __ERC1155_init(_uri);
         initialize_ownable();

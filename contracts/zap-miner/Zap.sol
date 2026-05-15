@@ -63,6 +63,7 @@ contract Zap {
         uint256 _timestamp,
         address indexed proposedContract
     );
+    event MiningModeChanged(uint256 indexed _mode);
 
     using Address for address;
     using ZapDispute for ZapStorage.ZapStorageStruct;
@@ -402,6 +403,15 @@ contract Zap {
         }
 
         zap.uintVars[keccak256('currentMinerReward')] = 0;
+    }
+
+    /**
+     * @dev Sets mining mode. 0 keeps original hybrid stake+PoW; 1 enables pure PoW.
+     */
+    function setMiningMode(uint256 _mode) external onlyOwner {
+        require(_mode <= 1, "Invalid mining mode");
+        zap.uintVars[keccak256('miningMode')] = _mode;
+        emit MiningModeChanged(_mode);
     }
 
     /**

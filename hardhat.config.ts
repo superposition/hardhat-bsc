@@ -122,7 +122,7 @@ const config = {
       // }
     },
     localhost: {
-      url: 'http://127.0.0.1:8545/'
+      url: process.env.LOCALHOST_RPC_URL || 'http://127.0.0.1:8545/'
     },
     coverage: {
       url: 'http://127.0.0.1:8555' // Coverage launches its own ganache-cli client
@@ -145,15 +145,13 @@ const config = {
 };
 
 // read BSC gas price and assign the gas reporter and hardhat network's gas price to it
-try {
+if (fs.existsSync('./output/bscGas.txt')) {
   let data = fs.readFileSync('./output/bscGas.txt', 'utf8');
   data = data.replaceAll('"', '');
   data = Number.parseInt(data);
   config.networks.hardhat.gasPrice = data;
   let parsedData = (data / 1000000000).toFixed(2); // round to 2 decimal places
   config.gasReporter.gasPrice = Number(parsedData);
-} catch (err) {
-  console.error(err);
 }
 
 export default config;

@@ -1,0 +1,85 @@
+services:
+  hardhat:
+    build:
+      context: .
+      dockerfile: docker/hardhat/Dockerfile
+    command: npx hardhat node --hostname 0.0.0.0
+    ports:
+      - "8545:8545"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8545',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_chainId',params:[]})}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - local-harness:/tmp/zap-local
+
+  deployer:
+    build:
+      context: .
+      dockerfile: docker/hardhat/Dockerfile
+    depends_on:
+      hardhat:
+        condition: service_healthy
+    environment:
+      LOCAL_HARNESS_DEPLOYMENT_FILE: /tmp/zap-local/deployment.json
+      LOCALHOST_RPC_URL: http://hardhat:8545
+      ZAP_RPC_URL: http://hardhat:8545
+    command: >
+      sh -lc "npx hardhat run --network localhost scripts/deploy-local-harness.ts
+      && tail -f /dev/null"
+    volumes:
+      - local-harness:/tmp/zap-local
+
+  facilitator:
+    build:
+      context: services/x402-gateway
+      dockerfile: Dockerfile
+    depends_on:
+      hardhat:
+        condition: service_healthy
+    environment:
+      FACILITATOR_PORT: "4022"
+      X402_CHAIN_ID: "31337"
+      X402_NETWORK: eip155:31337
+      X402_RPC_URL: http://hardhat:8545
+      X402_FACILITATOR_PRIVATE_KEY: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+    command: >
+      sh -lc "until test -f /tmp/zap-local/deployment.json; do sleep 1; done;
+      node src/facilitator.js"
+    ports:
+      - "4022:4022"
+    volumes:
+      - local-harness:/tmp/zap-local
+
+  gateway:
+    build:
+      context: services/x402-gateway
+      dockerfile: Dockerfile
+    depends_on:
+      hardhat:
+        condition: service_healthy
+    environment:
+      PORT: "4020"
+      ZAP_DEPLOYMENT_FILE: /tmp/zap-local/deployment.json
+      ZAP_RPC_URL: http://hardhat:8545
+      X402_FACILITATOR_URL: http://facilitator:4022
+      X402_NETWORK: eip155:31337
+      X402_AMOUNT: "1000"
+      ZAP_DEFAULT_TIP: "0"
+    command: >
+      sh -lc "until test -f /tmp/zap-local/deployment.json; do sleep 1; done;
+      node src/server.js"
+    ports:
+      - "4020:4020"
+    volumes:
+      - local-harness:/tmp/zap-local
+
+volumes:
+  local-harness:

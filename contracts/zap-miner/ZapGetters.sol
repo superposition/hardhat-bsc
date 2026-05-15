@@ -143,6 +143,13 @@ contract ZapGetters {
     }
 
     /**
+     * @dev Returns mining mode. 0 = hybrid stake+PoW, 1 = pure PoW.
+     */
+    function getMiningMode() external view returns (uint256) {
+        return zap.uintVars[keccak256('miningMode')];
+    }
+
+    /**
      * @dev Checks if a given hash of miner,requestId has been disputed
      * @param _hash is the sha256(abi.encodePacked(_miners[2],_requestId));
      * @return uint disputeId

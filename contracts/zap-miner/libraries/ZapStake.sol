@@ -32,6 +32,7 @@ library ZapStake {
         self.uintVars[keccak256("timeTarget")]= 600;
         self.uintVars[keccak256("timeOfLastNewValue")] = block.timestamp - block.timestamp  % self.uintVars[keccak256("timeTarget")];
         self.uintVars[keccak256("difficulty")] = 1;
+        self.uintVars[keccak256("miningMode")] = 0;
     }
 
 

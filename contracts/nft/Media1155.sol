@@ -194,12 +194,12 @@ contract Media1155 is
     }
 
     function _beforeTokenTransfer(
-        address operator,
+        address,
         address from,
-        address to,
+        address,
         uint256[] memory ids,
-        uint256[] memory amounts,
-        bytes memory data
+        uint256[] memory,
+        bytes memory
     ) internal virtual override {
         for (uint256 i = 0; i < ids.length; i++) {
             IMarketV2(access.marketContract).removeAsk(from, ids[i]);

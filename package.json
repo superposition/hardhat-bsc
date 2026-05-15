@@ -8,7 +8,12 @@
     "clean": "npx hardhat clean",
     "compile": "npx hardhat compile",
     "test": "npx hardhat test",
-    "coverage": "npm run build && npx hardhat coverage --temp artifacts --network coverage"
+    "coverage": "npm run build && npx hardhat coverage --temp artifacts --network coverage",
+    "x402:install": "npm --prefix services/x402-gateway install",
+    "x402:gateway": "npm --prefix services/x402-gateway start",
+    "local:harness": "docker compose up --build",
+    "local:harness:paid-request": "docker compose exec gateway node src/local-paid-request.js",
+    "local:harness:pure-pow": "docker compose exec deployer npx hardhat run --network localhost scripts/local-pure-pow-smoke.ts"
   },
   "author": "ZapProtocol",
   "homepage": "https://zap.org",
@@ -25,7 +30,7 @@
     "dotenv": "^8.2.0",
     "ethereum-waffle": "^3.4.0",
     "ethers": "^5.4.7",
-    "hardhat": "^2.9.2",
+    "hardhat": "^2.28.6",
     "hardhat-contract-sizer": "^2.0.3",
     "hardhat-deploy": "^0.8.11",
     "hardhat-deploy-ethers": "^0.3.0-beta.10",
@@ -48,4 +53,3 @@
     "tsconfig": "^7.0.0"
   }
 }
-

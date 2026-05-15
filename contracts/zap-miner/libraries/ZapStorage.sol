@@ -95,6 +95,7 @@ library ZapStorage {
         // keccak256("requestCount"); // total number of requests through the system
         // keccak256("slotProgress");//Number of miners who have mined this value so far
         // keccak256("miningReward");//Mining Reward in PoWo tokens given to all miners per value
+        // keccak256("miningMode");//0 = hybrid stake+PoW, 1 = pure PoW
         // keccak256("timeTarget"); //The time between blocks (mined Oracle values)
         // keccak256("currentMinerReward"); //The last reward given to miners on creation of a new block
         mapping(bytes32 => mapping(address => bool)) minersByChallenge; //This is a boolean that tells you if a given challenge has been completed by a given miner

@@ -4,7 +4,7 @@
 pragma solidity ^0.8.4;
 
 contract BadERC721 {
-    function supportsInterface(bytes4 _interface) public  returns (bool){
+    function supportsInterface(bytes4) public pure returns (bool){
         return false;
     }
 }
